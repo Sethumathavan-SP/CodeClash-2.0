@@ -1,0 +1,143 @@
+/* ============================================================
+   Animation primitives — gold-on-dark, theme-preserving
+   ============================================================ */
+
+/* ─── Scroll reveal ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── Aurora background ─── */
+.aurora {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -22%;
+  height: 620px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+  opacity: 0.5;
+}
+/* Higher-specificity guard so the hero's blanket `.home-hero > * { z-index:1 }`
+   rule can't lift the aurora above the content. */
+.home-hero .aurora {
+  position: absolute;
+  z-index: 0;
+}
+
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+}
+.aurora .a1 {
+  width: 440px; height: 440px; left: 6%; top: 0;
+  background: radial-gradient(circle, rgba(210, 179, 0, 0.55), transparent 70%);
+  animation: aurora1 15s ease-in-out infinite alternate;
+}
+.aurora .a2 {
+  width: 380px; height: 380px; right: 10%; top: -50px;
+  background: radial-gradient(circle, rgba(240, 217, 112, 0.38), transparent 70%);
+  animation: aurora2 19s ease-in-out infinite alternate;
+}
+.aurora .a3 {
+  width: 320px; height: 320px; left: 40%; top: 90px;
+  background: radial-gradient(circle, rgba(210, 179, 0, 0.28), transparent 70%);
+  animation: aurora3 17s ease-in-out infinite alternate;
+}
+@keyframes aurora1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(70px, 50px) scale(1.15); } }
+@keyframes aurora2 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-60px, 40px) scale(1.1); } }
+@keyframes aurora3 { from { transform: translate(0, 0) scale(1); } to { transform: translate(30px, -30px) scale(1.2); } }
+
+/* ─── Marquee ticker ─── */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  background: var(--surface);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-item {
+  font-family: var(--font);
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 14px 0;
+  display: inline-flex;
+  align-items: center;
+}
+.marquee-item b { color: var(--gold); margin: 0 30px; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ─── Spotlight card (cursor-follow glow) ─── */
+.spotlight {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx) var(--my), var(--gold-soft), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+.spotlight:hover::before { opacity: 1; }
+.spotlight > * { position: relative; z-index: 1; }
+
+/* ─── Magnetic element ─── */
+.magnetic {
+  display: inline-flex;
+  will-change: transform;
+  transition: transform 0.18s var(--ease);
+}
+
+/* ─── Shimmering gradient text (gold → bright → white) ─── */
+.text-shimmer {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--gold-bright) 25%, #fff 45%, var(--gold-bright) 65%, var(--gold) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* ─── Button sheen sweep on hover ─── */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-250%) skewX(-20deg);
+}
+.btn-primary:hover:not(:disabled)::after { animation: sheen 0.9s var(--ease); }
+@keyframes sheen { to { transform: translateX(250%) skewX(-20deg); } }

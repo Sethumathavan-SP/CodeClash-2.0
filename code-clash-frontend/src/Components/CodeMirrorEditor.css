@@ -1,0 +1,128 @@
+/* CodeMirrorEditor Component Styles */
+
+.cm-editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0d0d14;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Toolbar */
+.cm-editor-toolbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid #1a1a2e;
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.cm-lang-select {
+  display: flex;
+  gap: 6px;
+}
+
+.cm-lang-btn {
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid #1a1a2e;
+  border-radius: 6px;
+  color: #8b8b8b;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.cm-lang-btn:hover,
+.cm-lang-btn.active {
+  background: rgba(210, 179, 0, 0.1);
+  border-color: rgba(210, 179, 0, 0.3);
+  color: #d2b300;
+}
+
+.cm-lang-btn:focus-visible {
+  outline: 2px solid #d2b300;
+  outline-offset: 2px;
+}
+
+/* Editor Wrapper */
+.cm-editor-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Force the editor to fill the wrapper and match the app's dark surface */
+.cm-editor-wrapper .cm-editor {
+  height: 100% !important;
+  background-color: #0d0d14 !important;
+}
+
+.cm-editor-wrapper .cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-editor-wrapper .cm-gutters {
+  background-color: #0d0d14 !important;
+  border-right: 1px solid #1a1a2e;
+  color: #5a5a6a;
+}
+
+.cm-editor-wrapper .cm-content {
+  font-family: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', monospace;
+  font-size: 14px;
+  caret-color: #d2b300;
+}
+
+.cm-editor-wrapper .cm-activeLine {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.cm-editor-wrapper .cm-activeLineGutter {
+  background-color: rgba(210, 179, 0, 0.08);
+}
+
+.cm-editor-wrapper .cm-selectionBackground,
+.cm-editor-wrapper .cm-editor.cm-focused .cm-selectionBackground {
+  background-color: rgba(210, 179, 0, 0.2) !important;
+}
+
+.cm-editor-wrapper .cm-cursor {
+  border-left-color: #d2b300;
+}
+
+/* Scrollbar styling */
+.cm-editor-wrapper .cm-scroller::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cm-editor-wrapper .cm-scroller::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cm-editor-wrapper .cm-scroller::-webkit-scrollbar-thumb {
+  background: #3a3a4a;
+  border-radius: 3px;
+}
+.cm-editor-wrapper .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: #4a4a5a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cm-editor-toolbar {
+    height: 40px;
+    padding: 0 8px;
+  }
+
+  .cm-lang-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+  }
+}

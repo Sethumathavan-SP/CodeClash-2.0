@@ -1,0 +1,165 @@
+/* Queue page specific styles - uses utilities from index.css */
+
+.queue-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.queue-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--gold-soft) 0%, transparent 65%);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: blur(60px);
+  pointer-events: none;
+  animation: pulseGlow 4s ease-in-out infinite alternate;
+}
+
+.queue-card {
+  position: relative;
+  z-index: 1;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-xl);
+  padding: 56px 48px;
+  width: 100%;
+  max-width: 480px;
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+  animation: cardIn 0.5s var(--ease);
+}
+
+/* Pulse rings */
+.queue-pulse-rings {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.queue-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--gold-border);
+  animation: ringExpand 2.4s ease-out infinite;
+}
+
+.queue-ring-1 { width: 110px; height: 110px; animation-delay: 0s; }
+.queue-ring-2 { width: 110px; height: 110px; animation-delay: 0.8s; }
+.queue-ring-3 { width: 110px; height: 110px; animation-delay: 1.6s; }
+
+@keyframes ringExpand {
+  0%   { transform: scale(0.7); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.queue-icon {
+  position: relative;
+  z-index: 2;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  animation: iconSpin 8s linear infinite;
+}
+
+@keyframes iconSpin {
+  0%   { filter: drop-shadow(0 0 8px var(--gold-glow)); }
+  50%  { filter: drop-shadow(0 0 20px var(--gold-glow)); }
+  100% { filter: drop-shadow(0 0 8px var(--gold-glow)); }
+}
+
+.queue-info {
+  text-align: center;
+}
+
+.queue-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+  min-height: 1.4em;
+}
+
+.queue-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.queue-stats {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.queue-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.queue-stat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: inline-block;
+  animation: dotBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.3; }
+}
+
+.queue-cancel {
+  padding: 12px 40px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.queue-cancel:hover {
+  border-color: var(--gold-border);
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+@media (max-width: 520px) {
+  .queue-card { padding: 40px 24px; }
+  .queue-title { font-size: 18px; }
+}
