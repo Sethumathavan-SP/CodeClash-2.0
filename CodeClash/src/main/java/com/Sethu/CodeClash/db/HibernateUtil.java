@@ -9,7 +9,18 @@ public class HibernateUtil {
 
     private static SessionFactory buildSessionFactory() {
         try {
-            return new Configuration().configure("/Configurations/hibernate.cfg.xml").buildSessionFactory();
+            Configuration configuration = new Configuration().configure("/Configurations/hibernate.cfg.xml");
+
+            // Override from environment variables if set (for Docker)
+            String dbUrl = System.getenv("SPRING_DATASOURCE_URL");
+            String dbUser = System.getenv("SPRING_DATASOURCE_USERNAME");
+            String dbPass = System.getenv("SPRING_DATASOURCE_PASSWORD");
+
+            if (dbUrl != null) configuration.setProperty("hibernate.connection.url", dbUrl);
+            if (dbUser != null) configuration.setProperty("hibernate.connection.username", dbUser);
+            if (dbPass != null) configuration.setProperty("hibernate.connection.password", dbPass);
+
+            return configuration.buildSessionFactory();
         } catch (HibernateException ex) {
             System.err.println("Initial SessionFactory creation failed." + ex);
             throw new ExceptionInInitializerError(ex);
