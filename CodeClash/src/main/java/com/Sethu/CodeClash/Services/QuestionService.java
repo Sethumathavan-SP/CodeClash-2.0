@@ -49,5 +49,26 @@ public class QuestionService {
         question.setCreatedAt(System.currentTimeMillis());
         questionsDAO.save(question);
     }
+
+    public void createQuestionWithTestCases(String title, String description, Questions.Difficulty difficulty, List<TestCaseInput> testCases) {
+        Questions question = new Questions();
+        question.setTitle(title);
+        question.setDescription(description);
+        question.setDifficulty(difficulty);
+        question.setCreatedAt(System.currentTimeMillis());
+        questionsDAO.save(question);
+
+        if (testCases != null) {
+            for (TestCaseInput input : testCases) {
+                TestCase tc = new TestCase();
+                tc.setQuestion(question);
+                tc.setInput(input.input());
+                tc.setExpectedOutput(input.expectedOutput());
+                testCaseDAO.save(tc);
+            }
+        }
+    }
+
+    public record TestCaseInput(String input, String expectedOutput) {}
 }
 

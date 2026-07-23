@@ -9,7 +9,7 @@
   gap: 1rem;
   height: var(--nav-h);
   padding: 0 4%;
-  background: rgba(0, 0, 12, 0.72);
+  background: rgba(0, 0, 12, 0.85);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   font-family: var(--font);
@@ -124,4 +124,51 @@
 @media (max-width: 560px) {
   .nav-username { display: none; }
   .nav-links a { padding: 7px 10px; font-size: 12px; }
+}
+
+/* ─── App Shell Layout ─── */
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.shell-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Ensure content starts below the fixed/sticky nav */
+  padding-top: var(--nav-h);
+  margin-top: calc(-1 * var(--nav-h));
+}
+
+.shell-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  /* Let child pages manage their own min-height if needed */
+  min-height: calc(100vh - var(--nav-h));
+}
+
+/* Ensure pages inside shell don't double-count NavBar height */
+.shell-page > * {
+  /* Child pages can use their own padding/margin */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .shell-main {
+    padding-top: var(--nav-h);
+  }
+
+  .shell-page {
+    min-height: calc(100vh - var(--nav-h));
+  }
+}
+
+@media (max-width: 480px) {
+  .shell-main {
+    padding-top: calc(var(--nav-h) + 0.5rem);
+  }
 }

@@ -15,7 +15,7 @@ public class SubmissionResponse {
     private String message;
 
     public enum Status {
-        ACCEPTED, WRONG_ANSWER, RUNTIME_ERROR, COMPILATION_ERROR
+        ACCEPTED, WRONG_ANSWER, RUNTIME_ERROR, COMPILATION_ERROR, TIME_LIMIT_EXCEEDED
     }
 
     @Data

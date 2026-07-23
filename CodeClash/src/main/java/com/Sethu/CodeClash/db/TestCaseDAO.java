@@ -26,7 +26,7 @@ public class TestCaseDAO {
     public List<TestCase> findByQuestionId(String questionId) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<TestCase> query = session.createQuery("FROM TestCase WHERE question.id = :questionId", TestCase.class);
-            query.setParameter("questionId", questionId);
+            query.setParameter("questionId", Long.valueOf(questionId));
             return query.list();
         } catch (Exception e) {
             logger.error("Error finding TestCases by Question ID", e);

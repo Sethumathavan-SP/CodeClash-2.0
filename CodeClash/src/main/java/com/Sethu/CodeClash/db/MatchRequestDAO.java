@@ -12,7 +12,7 @@ public class MatchRequestDAO {
 
     public MatchRequest findById(String id) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.get(MatchRequest.class, id);
+            return session.find(MatchRequest.class, Long.valueOf(id));
         } catch (Exception e) {
             e.printStackTrace();
             return null;

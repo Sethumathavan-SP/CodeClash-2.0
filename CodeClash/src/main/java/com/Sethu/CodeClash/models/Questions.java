@@ -25,11 +25,24 @@ public class Questions {
     @Column(nullable = false)
     private Difficulty difficulty;
 
+    @Column(name = "time_limit_minutes", nullable = false)
+    private Integer timeLimitMinutes;
+
     @Column(name = "created_at")
     private Long createdAt;
 
     public enum Difficulty {
-        EASY, MEDIUM, HARD
+        EASY(15), MEDIUM(30), HARD(45);
+
+        private final int timeLimitMinutes;
+
+        Difficulty(int timeLimitMinutes) {
+            this.timeLimitMinutes = timeLimitMinutes;
+        }
+
+        public int getTimeLimitMinutes() {
+            return timeLimitMinutes;
+        }
     }
 
     public Long getId() {
@@ -62,6 +75,14 @@ public class Questions {
 
     public void setDifficulty(Difficulty difficulty) {
         this.difficulty = difficulty;
+    }
+
+    public int getTimeLimitMinutes() {
+        return timeLimitMinutes;
+    }
+
+    public void setTimeLimitMinutes(int timeLimitMinutes) {
+        this.timeLimitMinutes = timeLimitMinutes;
     }
 
     public Long getCreatedAt() {

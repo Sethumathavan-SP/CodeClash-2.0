@@ -64,7 +64,8 @@ export function ArenaPage() {
     try {
       const submissionTime = matchStartRef.current != null ? Date.now() - matchStartRef.current : 0;
       const result = await submitCode(code, selectedLanguage, String(match.matchId), user?.userId, submissionTime);
-      setSubmitResult(result);
+      // Only keep the status and message, discard failedTests
+      setSubmitResult({ status: result.status, message: result.message });
     } catch (err) {
       setSubmitResult({ status: 'ERROR', message: 'Submission failed. Please try again.' });
     } finally {
@@ -129,11 +130,8 @@ export function ArenaPage() {
             <span className="arena-timer-icon">⏱</span>
             <span className="arena-timer-display">
               <Timer
-                hh={0}
-                mm={15}
-                ss={0}
                 startEpoch={match?.matchStartTime}
-                durationSeconds={900}
+                durationSeconds={match?.timeLimitMinutes ? match.timeLimitMinutes * 60 : 900}
                 onExpire={handleTimerExpire}
               />
             </span>
@@ -141,7 +139,7 @@ export function ArenaPage() {
           <div className="arena-nav-actions">
             <button
               id="btn-arena-submit"
-              className="arena-btn-submit"
+              className={`arena-btn-submit ${submitting ? 'loading' : ''}`}
               onClick={handleSubmit}
               disabled={submitting || matchOver}
             >
@@ -202,10 +200,20 @@ export function ArenaPage() {
                 <div className="arena-samples">
                   <h3 className="arena-samples-title">Examples</h3>
                   {match.sampleTestCases.map((s, i) => (
-                    <div key={i} className="arena-sample">
-                      <div className="arena-sample-label">Example {i + 1}</div>
-                      <div><span>Input:</span> <pre><code>{s.input}</code></pre></div>
-                      <div><span>Output:</span> <pre><code>{s.expectedOutput}</code></pre></div>
+                    <div key={i} className="arena-sample-box">
+                      <div className="arena-sample-header">
+                        <span className="arena-sample-num">Example {i + 1}</span>
+                      </div>
+                      <div className="arena-sample-io">
+                        <div className="arena-io-box arena-input-box">
+                          <span className="arena-io-label">Input</span>
+                          <pre><code>{s.input}</code></pre>
+                        </div>
+                        <div className="arena-io-box arena-output-box">
+                          <span className="arena-io-label">Output</span>
+                          <pre><code>{s.expectedOutput}</code></pre>
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -232,18 +240,6 @@ export function ArenaPage() {
                 <span className="arena-result-status">{submitResult.status}</span>
               </div>
               <p className="arena-result-msg">{submitResult.message}</p>
-              {submitResult.failedTests?.length > 0 && (
-                <div className="arena-failed-tests">
-                  <p className="arena-failed-label">Failed Tests:</p>
-                  {submitResult.failedTests.map((ft, i) => (
-                    <div key={i} className="arena-failed-test">
-                      <div><span>Input:</span> <code>{ft.input}</code></div>
-                      <div><span>Expected:</span> <code>{ft.expectedOutput}</code></div>
-                      <div><span>Got:</span> <code>{ft.actualOutput}</code></div>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
           )}
         </div>

@@ -48,10 +48,13 @@ public class SecurityConfiguration {
                 corsConfig.addAllowedOriginPattern("*");
                 corsConfig.addAllowedMethod("*");
                 corsConfig.addAllowedHeader("*");
+                // Answer credentialed requests too (e.g. sockjs-client XHR defaults to withCredentials).
+                // allowCredentials + origin PATTERN is legal because Spring echoes the concrete origin.
+                corsConfig.setAllowCredentials(true);
                 return corsConfig;
             }))
             .authorizeHttpRequests(authz -> authz
-                .requestMatchers("/auth/**").permitAll()
+                .requestMatchers("/auth/**", "/api/time").permitAll()
                 .requestMatchers("/", "/index.html", "/static/**").permitAll()
                 .requestMatchers("/connect/**").permitAll()
                 .anyRequest().authenticated()

@@ -19,6 +19,8 @@ import { useAuth } from './AuthContext';
  */
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+// In dev with Vite proxy, use relative path; in prod, use absolute backend URL
+const WS_URL = import.meta.env.DEV ? '/connect' : `${BASE_URL}/connect`;
 const MatchSocketContext = createContext(null);
 
 export function MatchSocketProvider({ children }) {
@@ -35,7 +37,7 @@ export function MatchSocketProvider({ children }) {
 
     const client = new Client({
       webSocketFactory: () =>
-        new SockJS(`${BASE_URL}/connect`, null, { withCredentials: false }),
+        new SockJS(WS_URL, null, { withCredentials: false }),
       // Auth rides in the STOMP CONNECT frame (survives all SockJS transports).
       connectHeaders: { Authorization: token },
       reconnectDelay: 4000,

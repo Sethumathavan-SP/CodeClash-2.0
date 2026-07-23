@@ -2,7 +2,7 @@ package com.Sethu.CodeClash.Security;
 
 import com.Sethu.CodeClash.db.UserDAO;
 import com.Sethu.CodeClash.models.User;
-import com.Sethu.CodeClash.models.UserPrincipal;
+import com.Sethu.CodeClash.DTO.UserPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

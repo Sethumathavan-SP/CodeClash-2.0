@@ -18,6 +18,7 @@
         <mapping class="com.Sethu.CodeClash.models.Questions"/>
         <mapping class="com.Sethu.CodeClash.models.TestCase"/>
         <mapping class="com.Sethu.CodeClash.models.Leaderboard"/>
+        <mapping class="com.Sethu.CodeClash.models.Penalty"/>
     </session-factory>
 </hibernate-configuration>
 

@@ -4,12 +4,91 @@
    ============================================================ */
 
 :root {
-  /* Deeper, cooler near-black + neutral "opponent" grey (not a brand hue) */
+  /* Core colors */
+  --bg: #05050b;
   --bg-2: #05050b;
-  --grid: rgba(210, 179, 0, 0.045);
-  --ice: #9aa6c4;
+  --bg-elevated: #0d0d1a;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.05);
   --surface-3: rgba(255, 255, 255, 0.07);
+  --surface-elevated: rgba(255, 255, 255, 0.06);
+
+  /* Gold theme */
+  --gold: #d2b300;
+  --gold-bright: #f0d970;
+  --gold-soft: rgba(210, 179, 0, 0.1);
+  --gold-glow: rgba(210, 179, 0, 0.35);
+  --gold-border: rgba(210, 179, 0, 0.25);
+  --gold-dim: rgba(210, 179, 0, 0.08);
+
+  /* Text */
+  --text: #f4f4f4;
+  --text-dim: #a0a0a0;
+  --text-muted: #8b8b8b;
+
+  /* Borders */
+  --border: #1a1a2e;
+  --border-strong: #2a2a45;
   --hair: rgba(255, 255, 255, 0.06);
+
+  /* Semantic */
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.1);
+  --success-border: rgba(74, 222, 128, 0.2);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.1);
+  --danger-border: rgba(248, 113, 113, 0.2);
+  --warn: #fbbf24;
+  --warn-2: #f97316;
+  --warn-soft: rgba(251, 191, 36, 0.1);
+  --warn-border: rgba(251, 191, 36, 0.2);
+
+  /* Grid */
+  --grid: rgba(210, 179, 0, 0.035);
+
+  /* Typography */
+  --font: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Radius */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-full: 9999px;
+
+  /* Transitions */
+  --t-fast: 120ms;
+  --t: 200ms;
+  --t-slow: 400ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 40px var(--gold-glow);
+
+  /* Nav height */
+  --nav-h: 64px;
+
+  /* Z-index scale */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
 }
 
 /* ─── Arena grid atmosphere (global, behind everything) ─── */
@@ -134,7 +213,7 @@ body::before {
 .dc-you .dc-code { color: var(--gold-bright); }
 .dc-code .k { color: var(--gold); }
 .dc-code .c { color: var(--text-muted); }
-.dc-rival .dc-code .k { color: var(--ice); }
+.dc-rival .dc-code .k { color: #9aa6c4; }
 .dc-rival .dc-code { color: #c4cbe0; }
 
 /* VS emblem — the glowing seam between panels */
@@ -188,8 +267,8 @@ body::before {
   border-right: 1px solid var(--border);
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 30% 20%, rgba(210,179,0,0.10), transparent 60%),
-    radial-gradient(ellipse at 70% 80%, rgba(210,179,0,0.06), transparent 60%);
+    radial-gradient(ellipse at 30% 20%, rgba(210, 179, 0, 0.10), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(210, 179, 0, 0.06), transparent 60%);
 }
 .login-stage .login-glow-1,
 .login-stage .login-glow-2 { position: absolute; }
@@ -256,4 +335,100 @@ body::before {
   color: var(--text-muted);
   font-size: 14px;
   word-break: break-word;
+}
+
+/* ─── Button base classes ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease),
+              opacity var(--t-fast) var(--ease),
+              background var(--t-fast) var(--ease),
+              border-color var(--t-fast) var(--ease),
+              box-shadow var(--t-fast) var(--ease),
+              color var(--t-fast) var(--ease);
+  text-decoration: none;
+  border: none;
+  min-height: 40px;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: var(--bg);
+  box-shadow: 0 4px 16px var(--gold-glow);
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px var(--gold-glow);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger), #ff9a9a);
+  color: #1a0000;
+  box-shadow: 0 4px 16px rgba(248, 113, 113, 0.3);
+}
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(248, 113, 113, 0.4);
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .dc-vs { animation: none; }
+  .login-stage-tag .t-title { animation: none; }
+}
+
+/* ─── Focus visible ─── */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }

@@ -1,6 +1,11 @@
+import { motion } from 'framer-motion';
 import { useRef } from 'react';
+import { MAGNETIC_VARIANTS, TRANSITION } from './motion-tokens';
 
-// Button that leans toward the cursor (magnetic pull), springs back on leave.
+/**
+ * MagneticButton - Button with magnetic pull + Framer Motion variants.
+ * Uses Framer Motion for spring animations, keeping custom RAF for smooth positioning.
+ */
 export function MagneticButton({ children, strength = 0.3, className = '', ...rest }) {
   const ref = useRef(null);
   const requestRef = useRef(null);
@@ -32,14 +37,19 @@ export function MagneticButton({ children, strength = 0.3, className = '', ...re
   }
 
   return (
-    <button
+    <motion.button
       ref={ref}
       className={`magnetic ${className}`.trim()}
+      initial="rest"
+      whileHover="hover"
+      whileTap="tap"
+      variants={MAGNETIC_VARIANTS}
+      transition={TRANSITION.spring}
       onMouseMove={onMove}
       onMouseLeave={reset}
       {...rest}
     >
       {children}
-    </button>
+    </motion.button>
   );
 }

@@ -1,3 +1,18 @@
+# IntelliJ
+.idea/
+
+# Environment variables
+.env
+
+# Playwright
+.playwright-mcp/
+
+# Generated images
+initial-load.png
+
+# Maven
+target/
+
 # Ignore IntelliJ project files
 /.idea/
 *.iml
