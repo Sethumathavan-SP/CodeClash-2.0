@@ -1,11 +1,4 @@
-import axios from 'axios';
-
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-const api = axios.create({
-  baseURL: BASE_URL,
-  headers: { 'Content-Type': 'application/json' },
-});
+import api from './client';
 
 // SignUpResponse has no userId; log in immediately after so we get the id the
 // arena needs for the submission's sender_id.

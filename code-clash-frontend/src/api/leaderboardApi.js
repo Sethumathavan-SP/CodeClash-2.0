@@ -1,16 +1,8 @@
-import axios from 'axios';
-
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
-
-function getAuthHeaders() {
-  const token = localStorage.getItem('cc_token');
-  return { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
-}
+import api from './client';
 
 // GET /leaderboard/top?limit=10 -> LeaderboardEntry[] { rank, username, wins, totalMatches, rating }
 export async function getTopPlayers(limit = 50) {
-  const response = await axios.get(`${BASE_URL}/leaderboard/top`, {
-    headers: getAuthHeaders(),
+  const response = await api.get('/leaderboard/top', {
     params: { limit },
   });
   return response.data;
@@ -18,8 +10,6 @@ export async function getTopPlayers(limit = 50) {
 
 // GET /leaderboard/user/{userId} -> LeaderboardEntry | null
 export async function getUserRank(userId) {
-  const response = await axios.get(`${BASE_URL}/leaderboard/user/${userId}`, {
-    headers: getAuthHeaders(),
-  });
+  const response = await api.get(`/leaderboard/user/${userId}`);
   return response.data;
 }

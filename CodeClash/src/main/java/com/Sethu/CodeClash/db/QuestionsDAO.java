@@ -12,7 +12,7 @@ public class QuestionsDAO {
 
     public Questions findById(String id) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.get(Questions.class, id);
+            return session.get(Questions.class, Long.valueOf(id));
         } catch (Exception e) {
             e.printStackTrace();
             return null;

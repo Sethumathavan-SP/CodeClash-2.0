@@ -5,6 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>code-clash-frontend</title>
+    <script>
+      // Disable scroll restoration as early as possible to prevent browser from restoring scroll position
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      // Scroll to top immediately
+      window.scrollTo(0, 0);
+    </script>
   </head>
   <body>
     <div id="root"></div>

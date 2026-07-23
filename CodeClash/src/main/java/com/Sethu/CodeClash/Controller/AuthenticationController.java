@@ -1,9 +1,9 @@
 package com.Sethu.CodeClash.Controller;
 
 import com.Sethu.CodeClash.Services.AuthenticationService;
-import com.Sethu.CodeClash.models.LoginResponse;
-import com.Sethu.CodeClash.models.SignUpResponse;
-import com.Sethu.CodeClash.models.UserDTO;
+import com.Sethu.CodeClash.DTO.LoginResponse;
+import com.Sethu.CodeClash.DTO.SignUpResponse;
+import com.Sethu.CodeClash.DTO.UserDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

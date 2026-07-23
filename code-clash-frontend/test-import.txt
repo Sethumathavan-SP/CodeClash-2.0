@@ -1,0 +1,1 @@
+"// Animation tokens - Single source of truth for motion values\n// Matches existing CSS tokens from index.css: --ease, --t, --t-fast\n// Easing functions (matches CSS cubic-bezier(0.16, 1, 0.3, 1))\nexpo..."

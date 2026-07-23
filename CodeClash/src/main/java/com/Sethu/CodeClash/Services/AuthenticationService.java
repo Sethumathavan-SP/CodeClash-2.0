@@ -3,7 +3,7 @@ package com.Sethu.CodeClash.Services;
 import com.Sethu.CodeClash.Security.JwtService;
 import com.Sethu.CodeClash.db.UserDAO;
 import com.Sethu.CodeClash.models.User;
-import com.Sethu.CodeClash.models.UserPrincipal;
+import com.Sethu.CodeClash.DTO.UserPrincipal;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;

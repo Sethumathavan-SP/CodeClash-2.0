@@ -1,39 +1,37 @@
+/* ============================================================
+   DiagonalHoverGrid — Production-ready diagonal tile hover
+   ============================================================ */
+
 .diagonal-hover-grid {
   position: relative;
   overflow: hidden;
-  /* Optional: set a background or border if needed */
+  isolation: isolate; /* Create stacking context for performance */
 }
 
-/* Overlay */
+/* Overlay container for the tile grid */
 .diagonal-hover-grid .overlay {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  pointer-events: none; /* Let pointer events pass through to detect hover on parent */
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   gap: 0;
+  will-change: transform, opacity; /* GPU hint */
 }
 
-/* Individual tiles */
+/* Individual tiles - Framer Motion handles all animations */
 .diagonal-hover-grid .tile {
   background: var(--gold-soft);
-  opacity: 0;
-  transition: opacity 0.3s var(--ease);
+  /* Dimensions come from the CSS grid */
+  /* Position and transform animated by Framer Motion */
+  /* GPU acceleration hints */
+  backface-visibility: hidden;
+  transform: translateZ(0);
 }
 
-/* Hover trigger */
-.diagonal-hover-grid:hover .tile {
-  opacity: 0.15; /* subtle overlay */
+/* Ensure children are above the overlay */
+.diagonal-hover-grid > *:not(.overlay) {
+  position: relative;
+  z-index: 1;
 }
-
-/* Delay based on diagonal (row + col) */
-.diagonal-hover-grid .tile:nth-child(1) { transition-delay: 0s; }   /* row0 col0 */
-.diagonal-hover-grid .tile:nth-child(2) { transition-delay: 0.05s; } /* row0 col1 */
-.diagonal-hover-grid .tile:nth-child(3) { transition-delay: 0.1s; }  /* row0 col2 */
-.diagonal-hover-grid .tile:nth-child(4) { transition-delay: 0.05s; } /* row1 col0 */
-.diagonal-hover-grid .tile:nth-child(5) { transition-delay: 0.1s; }  /* row1 col1 */
-.diagonal-hover-grid .tile:nth-child(6) { transition-delay: 0.15s; } /* row1 col2 */
-.diagonal-hover-grid .tile:nth-child(7) { transition-delay: 0.1s; }  /* row2 col0 */
-.diagonal-hover-grid .tile:nth-child(8) { transition-delay: 0.15s; } /* row2 col1 */
-.diagonal-hover-grid .tile:nth-child(9) { transition-delay: 0.2s; }  /* row2 col2 */

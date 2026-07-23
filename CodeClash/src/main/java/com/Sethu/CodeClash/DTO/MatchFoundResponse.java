@@ -16,6 +16,7 @@ public class MatchFoundResponse {
     private String questionTitle;
     private String questionDescription;
     private String questionDifficulty;
+    private int timeLimitMinutes;
     private List<SampleIO> sampleTestCases;
     private Long matchStartTime; // server epoch ms when the match was created (for a synced timer)
 

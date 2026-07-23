@@ -129,6 +129,26 @@
   box-shadow: 0 6px 20px var(--gold-glow);
 }
 
+/* Spinner for submit button */
+.arena-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: arena-spin 0.7s linear infinite;
+}
+
+@keyframes arena-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Loading state for submit button */
+.arena-btn-submit.loading {
+  color: transparent;
+  pointer-events: none;
+}
+
 .arena-btn-quit {
   padding: 7px 16px;
   background: transparent;
@@ -285,6 +305,73 @@
   color: var(--text);
 }
 
+/* ─── Examples ─── */
+.arena-samples {
+  margin-top: 24px;
+}
+.arena-samples-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.arena-sample-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.arena-sample-header {
+  background: rgba(210, 179, 0, 0.08);
+  border-bottom: 1px solid var(--gold-border);
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.arena-sample-io {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+.arena-io-box {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.arena-io-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.arena-input-box {
+  border-right: 1px solid var(--border);
+}
+.arena-io-box pre {
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+.arena-io-box code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
 /* ─── Editor Panel ─── */
 .arena-editor-panel {
   flex: 1;
@@ -300,7 +387,7 @@
   align-items: center;
   padding: 0 16px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255,255,255,0.02);
+  background: rgba(255, 255, 255, 0.02);
   flex-shrink: 0;
 }
 
@@ -333,11 +420,11 @@
 }
 @keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-.arena-result-accepted    { background: rgba(74,222,128,0.05); border-top-color: rgba(74,222,128,0.2); }
-.arena-result-wrong_answer { background: rgba(248,113,113,0.05); border-top-color: rgba(248,113,113,0.2); }
-.arena-result-runtime_error { background: rgba(251,146,60,0.05); border-top-color: rgba(251,146,60,0.2); }
-.arena-result-compilation_error { background: rgba(248,113,113,0.05); border-top-color: rgba(248,113,113,0.2); }
-.arena-result-error       { background: rgba(139,139,139,0.05); }
+.arena-result-accepted    { background: rgba(74, 222, 128, 0.05); border-top-color: rgba(74, 222, 128, 0.2); }
+.arena-result-wrong_answer { background: rgba(248, 113, 113, 0.05); border-top-color: rgba(248, 113, 113, 0.2); }
+.arena-result-runtime_error { background: rgba(251, 146, 60, 0.05); border-top-color: rgba(251, 146, 60, 0.2); }
+.arena-result-compilation_error { background: rgba(248, 113, 113, 0.05); border-top-color: rgba(248, 113, 113, 0.2); }
+.arena-result-error       { background: rgba(139, 139, 139, 0.05); }
 
 .arena-result-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 
@@ -347,11 +434,11 @@
   display: flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 800;
 }
-.arena-result-accepted   .arena-result-icon { background: rgba(74,222,128,0.15); color: var(--success); }
+.arena-result-accepted   .arena-result-icon { background: rgba(74, 222, 128, 0.15); color: var(--success); }
 .arena-result-wrong_answer .arena-result-icon,
 .arena-result-compilation_error .arena-result-icon,
-.arena-result-error .arena-result-icon { background: rgba(248,113,113,0.15); color: var(--danger); }
-.arena-result-runtime_error .arena-result-icon { background: rgba(251,146,60,0.15); color: var(--warn-2); }
+.arena-result-error .arena-result-icon { background: rgba(248, 113, 113, 0.15); color: var(--danger); }
+.arena-result-runtime_error .arena-result-icon { background: rgba(251, 146, 60, 0.15); color: var(--warn-2); }
 
 .arena-result-status {
   font-size: 14px; font-weight: 700;
@@ -365,25 +452,8 @@
 
 .arena-result-msg { margin: 0; font-size: 13px; color: var(--text-muted); }
 
-.arena-failed-tests { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
-.arena-failed-label { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-.arena-failed-test {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-.arena-failed-test span { font-weight: 600; color: var(--text); }
-.arena-failed-test code {
-  font-family: var(--font-mono);
-  color: var(--text-dim);
-  margin-left: 6px;
-}
+/* Removed failed tests display as requested */
+.arena-failed-tests { display: none; }
 
 /* ─── Match-over overlay ─── */
 .arena-overlay {

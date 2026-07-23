@@ -4,116 +4,202 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c32d1666-77bf-4736-9f04-eebd418cf78e" name="Changes" comment="" />
+    <list default="true" id="743bb888-2a56-487a-9e12-ff95162306bb" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/../.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/CodeClashApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/CodeClashApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/InboundMessageLogger.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/OutboundMessageLogger.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/WebSocketConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/WebSocketConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/WebSocketInterceptor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/WebSocketInterceptor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/AuthenticationController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/AuthenticationController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/LeaderboardController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/LeaderboardController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/MatchController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/MatchController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/MatchMakingController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Controller/MatchMakingController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/DTO/MatchFoundResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/DTO/MatchFoundResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Security/CustomUserDetailsService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Security/CustomUserDetailsService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Security/JwtService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Security/JwtService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Security/SecurityConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Security/SecurityConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/AuthenticationService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/AuthenticationService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/PairingService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/PairingService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/QuestionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/QuestionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/SubmissionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/SubmissionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/userLoginService.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/MatchDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/MatchDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/MatchRequestDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/MatchRequestDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/QuestionsDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/QuestionsDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/TestCaseDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/TestCaseDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Leaderboard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Leaderboard.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/LoginResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Match.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Match.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/MatchRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/MatchRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/PairRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Questions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Questions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/SignUpResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/SubmissionInput.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/SubmissionResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/SubmissionResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/UserDTO.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/UserDetail.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/UserPrincipal.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/Configurations/hibernate.cfg.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/Configurations/hibernate.cfg.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/CodeClash-0.0.1-SNAPSHOT.jar" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/CodeClash-0.0.1-SNAPSHOT.jar.original" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/Configurations/hibernate.cfg.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/Configurations/hibernate.cfg.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/CodeClashApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/CodeClashApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/InboundMessageLogger.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/OutboundMessageLogger.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/WebSocketConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/WebSocketConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/WebSocketInterceptor.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/WebSocketInterceptor.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/AuthenticationController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/AuthenticationController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/LeaderboardController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/LeaderboardController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/MatchController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/MatchController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/MatchMakingController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Controller/MatchMakingController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Security/CustomUserDetailsService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Security/CustomUserDetailsService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Security/JwtService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Security/JwtService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Security/SecurityConfiguration.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Security/SecurityConfiguration.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/AuthenticationService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/AuthenticationService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/PairingService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/PairingService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/QuestionService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/QuestionService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/SubmissionService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/SubmissionService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/userLoginService.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/MatchDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/MatchDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/MatchRequestDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/MatchRequestDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/QuestionsDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/QuestionsDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/TestCaseDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/TestCaseDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Leaderboard.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Leaderboard.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/LoginResponse.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Match.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Match.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/MatchRequest.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/MatchRequest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/PairRequest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions$Difficulty.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions$Difficulty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/SignUpResponse.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/SubmissionInput.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/SubmissionResponse$Status.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/SubmissionResponse$Status.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/UserDTO.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/UserDetail.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/UserPrincipal.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-archiver/pom.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/App.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/App.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/App.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/Components/AppShell.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/Components/AppShell.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/Components/AppShell.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/Components/AppShell.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/Components/DiagonalHoverGrid.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/Components/DiagonalHoverGrid.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/Components/DiagonalHoverGrid.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/Components/DiagonalHoverGrid.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/Components/nav-bar.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/Components/nav-bar.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/anim/MagneticButton.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/anim/MagneticButton.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/anim/Reveal.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/anim/Reveal.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/anim/SpotlightCard.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/anim/SpotlightCard.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/api/authApi.js" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/api/authApi.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/api/leaderboardApi.js" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/api/leaderboardApi.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/api/matchApi.js" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/api/matchApi.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/context/MatchSocketContext.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/context/MatchSocketContext.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/design.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/design.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/duel-arena-screen/contest-timer.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/duel-arena-screen/contest-timer.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/duel-section.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/duel-section.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/home-page.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/home-page.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/home-page.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/home-page.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/index.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/index.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/main.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/main.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ArenaPage.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ArenaPage.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ArenaPage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ArenaPage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/pages/LeaderboardPage.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/pages/LeaderboardPage.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ProfilePage.css" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ProfilePage.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/vite.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/vite.config.js" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
-  <component name="CopilotPersistence">
-    <persistenceIdMap>
-      <entry key="_C:/workSpace/Project/CodeClash/CodeClash" value="360UUmh6GDoLqOpZDcsca4bf9b0" />
-    </persistenceIdMap>
-  </component>
-  <component name="CopilotUserSelectedModel">
-    <selectedModels>
-      <entry key="edit-panel" value="GPT-5 mini" />
-      <entry key="chat-panel" value="Gemini 2.5 Pro" />
-      <entry key="agent-panel" value="Gemini 2.5 Pro" />
-    </selectedModels>
-  </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="HTML File" />
         <option value="Class" />
-        <option value="Dockerfile" />
       </list>
     </option>
   </component>
-  <component name="MavenImportPreferences">
-    <option name="generalSettings">
-      <MavenGeneralSettings>
-        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
-      </MavenGeneralSettings>
-    </option>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
   </component>
   <component name="ProjectColorInfo">{
-  &quot;associatedIndex&quot;: 2
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
 }</component>
-  <component name="ProjectId" id="360UUmh6GDoLqOpZDcsca4bf9b0" />
+  <component name="ProjectId" id="3GaVasaHNiOiXJJuoMA7628QRn9" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
-    &quot;Application.CodeClashApplication.executor&quot;: &quot;Run&quot;,
-    &quot;JAR Application.CodeClash.jar.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.CodeClash [clean,package].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
+    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
+    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
+    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;Spring Boot.CodeClashApplication.executor&quot;: &quot;Run&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Evantra/Eventra-Backend&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.stickyLines&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
   <component name="RecentsManager">
-    <key name="CreateClassDialog.RecentsKey">
-      <recent name="com.Sethu.CodeClash.Security" />
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.Sethu.CodeClash.models" />
       <recent name="com.Sethu.CodeClash.Services" />
     </key>
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\workSpace\Project\CodeClash\CodeClash\src\main\resources\Configurations" />
-    </key>
   </component>
-  <component name="RunAnythingCache">
-    <option name="myCommands">
-      <command value="mvn clean package" />
-    </option>
-  </component>
-  <component name="RunManager" selected="Application.CodeClashApplication">
-    <configuration name="CodeClashApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
-      <option name="MAIN_CLASS_NAME" value="com.Sethu.CodeClash.CodeClashApplication" />
+  <component name="RunManager">
+    <configuration name="CodeClashApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="CodeClash" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.Sethu.CodeClash.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.Sethu.CodeClash.CodeClashApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CodeClash.jar" type="JarApplication" temporary="true">
-      <option name="JAR_PATH" value="$PROJECT_DIR$/target/CodeClash.jar" />
-      <method v="2" />
-    </configuration>
-    <recent_temporary>
-      <list>
-        <item itemvalue="Application.CodeClashApplication" />
-        <item itemvalue="JAR Application.CodeClash.jar" />
-      </list>
-    </recent_temporary>
   </component>
-  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.26222.65" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.26222.65" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="c32d1666-77bf-4736-9f04-eebd418cf78e" name="Changes" comment="" />
-      <created>1764143001326</created>
+      <changelist id="743bb888-2a56-487a-9e12-ff95162306bb" name="Changes" comment="" />
+      <created>1784209734247</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1764143001326</updated>
+      <updated>1784209734247</updated>
+      <workItem from="1784209735674" duration="12629000" />
+      <workItem from="1784265659123" duration="516000" />
+      <workItem from="1784275059460" duration="4788000" />
+      <workItem from="1784354549381" duration="948000" />
+      <workItem from="1784364994510" duration="1527000" />
+      <workItem from="1784446148741" duration="18386000" />
+      <workItem from="1784516227757" duration="59000" />
+      <workItem from="1784741530923" duration="6444000" />
     </task>
     <servers />
   </component>
-  <component name="github-copilot-workspace">
-    <instructionFileLocations>
-      <option value=".github/instructions" />
-    </instructionFileLocations>
-    <promptFileLocations>
-      <option value=".github/prompts" />
-    </promptFileLocations>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>
