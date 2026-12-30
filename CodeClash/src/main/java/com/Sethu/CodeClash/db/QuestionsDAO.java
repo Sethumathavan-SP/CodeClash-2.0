@@ -12,7 +12,7 @@ public class QuestionsDAO {
 
     public Questions findById(String id) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            return session.get(Questions.class, Long.valueOf(id));
+            return session.find(Questions.class, id);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -43,7 +43,7 @@ public class QuestionsDAO {
     public void save(Questions question) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             session.beginTransaction();
-            session.merge(question);
+            session.persist(question);
             session.getTransaction().commit();
         } catch (Exception e) {
             e.printStackTrace();

@@ -16,4 +16,15 @@ public class RunResult {
         this.timedOut = timedOut;
         this.compileFailed = compileFailed;
     }
+
+    @Override
+    public String toString() {
+        return "RunResult{" +
+                "stdout='" + stdout + '\'' +
+                ", stderr='" + stderr + '\'' +
+                ", exitCode=" + exitCode +
+                ", timedOut=" + timedOut +
+                ", compileFailed=" + compileFailed +
+                '}';
+    }
 }

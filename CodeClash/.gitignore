@@ -1,0 +1,29 @@
+# Dependencies
+target/
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build
+*.war
+*.jar
+!/src/main/resources/*.jar

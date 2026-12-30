@@ -16,8 +16,7 @@ import java.util.List;
 @Service
 public class SubmissionService {
 
-    private final PistonClient pistonClient;
-    private final LocalCodeExecutor localCodeExecutor;
+    private final JudgeService judgeService;
     private final UserDAO userDAO;
     private final MatchDAO matchDAO;
     private final TestCaseDAO testCaseDAO;
@@ -25,9 +24,8 @@ public class SubmissionService {
     private final SimpMessagingTemplate messagingTemplate;
     private final PenaltyDAO penaltyDAO;
 
-    public SubmissionService(PistonClient pistonClient, LocalCodeExecutor localCodeExecutor, UserDAO userDAO, MatchDAO matchDAO, TestCaseDAO testCaseDAO, LeaderboardService leaderboardService, SimpMessagingTemplate messagingTemplate, PenaltyDAO penaltyDAO) {
-        this.pistonClient = pistonClient;
-        this.localCodeExecutor = localCodeExecutor;
+    public SubmissionService(JudgeService judgeService, UserDAO userDAO, MatchDAO matchDAO, TestCaseDAO testCaseDAO, LeaderboardService leaderboardService, SimpMessagingTemplate messagingTemplate, PenaltyDAO penaltyDAO) {
+        this.judgeService = judgeService;
         this.userDAO = userDAO;
         this.matchDAO = matchDAO;
         this.testCaseDAO = testCaseDAO;
@@ -46,68 +44,28 @@ public class SubmissionService {
         Match match = matchDAO.findById(submissionInput.getMatchId());
         User sender = userDAO.findById(submissionInput.getSenderId());
         Penalty penalty = penaltyDAO.getPenalty(sender.getId());
+
         if (penalty == null) {
             penalty = new Penalty();
             penalty.setUser(sender);
             penalty.setPenalty(0);
             penaltyDAO.save(penalty);
-        } else if (penalty.getPenalty() == null) {
-            penalty.setPenalty(0);
-            penaltyDAO.update(penalty);
-        }
-
-        if (match == null || match.getQuestion() == null) {
-            SubmissionResponse error = new SubmissionResponse();
-            error.setStatus(SubmissionResponse.Status.RUNTIME_ERROR);
-            error.setMessage("Match or its question not found");
-            error.setFailedTests(new ArrayList<>());
-            return error;
-        }
-
-        // Check time limit based on question difficulty
-        long timeLimitMs = match.getQuestion().getTimeLimitMinutes() * 60L * 1000L;
-        long elapsedTime = System.currentTimeMillis() - match.getCreatedAt();
-        if (elapsedTime > timeLimitMs) {
-            // Time limit exceeded - auto-forfeit or mark as time limit exceeded
-            SubmissionResponse error = new SubmissionResponse();
-            error.setStatus(SubmissionResponse.Status.TIME_LIMIT_EXCEEDED);
-            error.setMessage("Time limit exceeded (" + match.getQuestion().getTimeLimitMinutes() + " minutes)");
-            error.setFailedTests(new ArrayList<>());
-            return error;
-        }
-
-        // Guard: if already completed, don't re-award the leaderboard / flip the winner.
-        if ("COMPLETED".equals(match.getStatus())) {
-            SubmissionResponse done = new SubmissionResponse();
-            done.setStatus(SubmissionResponse.Status.WRONG_ANSWER);
-            done.setMessage("Match already completed");
-            done.setFailedTests(new ArrayList<>());
-            return done;
         }
 
         List<TestCase> testCases = testCaseDAO.findByQuestionId(String.valueOf(match.getQuestion().getId()));
-        if (testCases == null) {
-            testCases = new ArrayList<>();
-        }
-
 
         SubmissionResponse response = new SubmissionResponse();
         List<SubmissionResponse.FailedTest> failedTests = new ArrayList<>();
 
-        if (testCases.isEmpty()) {
-            response.setStatus(SubmissionResponse.Status.RUNTIME_ERROR);
-            response.setMessage("No test cases provided");
-            response.setFailedTests(failedTests);
-            return response;
-        }
-
-        Long startExecutionTime = System.currentTimeMillis();
+        var startExecutionTime = System.currentTimeMillis();
 
         for (TestCase tc : testCases) {
-            RunResult result = runOnce(submissionInput.getCode(), submissionInput.getLanguage(), tc.getInput());
+            RunResult result = runOnce(submissionInput.getCode(), submissionInput.getLanguage(), tc.getInput().replace("\\n", "\n"));
 
             String expected = tc.getExpectedOutput() == null ? "" : tc.getExpectedOutput().trim();
             String actual = result.stdout.trim();
+
+            System.out.println(result);
 
             if (result.compileFailed) {
                 response.setStatus(SubmissionResponse.Status.COMPILATION_ERROR);
@@ -118,8 +76,8 @@ public class SubmissionService {
             }
 
             if (result.timedOut) {
-                response.setStatus(SubmissionResponse.Status.RUNTIME_ERROR);
-                response.setMessage("Time limit exceeded");
+                response.setStatus(SubmissionResponse.Status.TIME_LIMIT_EXCEEDED);
+                response.setMessage("Timed Out");
                 response.setFailedTests(failedTests);
                 addPenalty(penalty);
                 return response;
@@ -157,14 +115,11 @@ public class SubmissionService {
                 matchDAO.update(match);
             }
 
-//            if (opponent != null) {
-//                leaderboardService.recordResult(sender, opponent);
-//            }
+            leaderboardService.recordResult(sender, opponent);
 
-            // Notify both players over WebSocket that the match is over.
-//            notifyMatchResult(match, sender.getUsername(),
-//                    opponent == null ? null : opponent.getUsername(),
-//                    "COMPLETED", sender.getUsername() + " won the match");
+            notifyMatchResult(match, sender.getUsername(),
+                    opponent == null ? null : opponent.getUsername(),
+                    "COMPLETED", sender.getUsername() + " won the match");
         } else {
             response.setStatus(SubmissionResponse.Status.WRONG_ANSWER);
             response.setMessage(failedTests.size() + " test case(s) failed");
@@ -240,11 +195,7 @@ public class SubmissionService {
     }
 
     private RunResult runOnce(String code, String language, String input) {
-        RunResult piston = pistonClient.execute(code, language, input);
-        if (piston != null) {
-            return piston;
-        }
-        return localCodeExecutor.execute(code, language, input);
+        return judgeService.execute(code, language, input);
     }
 
     private String truncate(String s) {
