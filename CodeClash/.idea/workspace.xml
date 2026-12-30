@@ -5,9 +5,42 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="743bb888-2a56-487a-9e12-ff95162306bb" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/judge/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/judge/requirements.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/DTO/ExecuteResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/JudgeService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dockerfile" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/error.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/CustomHandshakeHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Config/CustomHandshakeHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/LocalCodeExecutor.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/PistonClient.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/QuestionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/QuestionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/RunResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/RunResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/SubmissionService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/Services/SubmissionService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/HibernateUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/HibernateUtil.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/QuestionsDAO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/db/QuestionsDAO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Questions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/Sethu/CodeClash/models/Questions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/Configurations/hibernate.cfg.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/Configurations/hibernate.cfg.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/CustomHandshakeHandler.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Config/CustomHandshakeHandler.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/QuestionService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/QuestionService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/SubmissionService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/Services/SubmissionService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/HibernateUtil.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/HibernateUtil.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/QuestionsDAO.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/db/QuestionsDAO.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions$Difficulty.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions$Difficulty.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/Sethu/CodeClash/models/Questions.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/Components/CodeMirrorEditor.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/Components/CodeMirrorEditor.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/context/MatchSocketContext.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/context/MatchSocketContext.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/duel-section.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/duel-section.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/home-page.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/home-screen-page/home-page.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ProfilePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/pages/ProfilePage.jsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../code-clash-frontend/src/pages/QueuePage.jsx" beforeDir="false" afterPath="$PROJECT_DIR$/../code-clash-frontend/src/pages/QueuePage.jsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,13 +50,82 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Class" />
+        <option value="Record" />
         <option value="Dockerfile" />
+        <option value="Class" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/boot/spring-boot-tomcat/4.0.0/spring-boot-tomcat-4.0.0-sources.jar!/org/springframework/boot/tomcat/GracefulShutdown.java" root0="SKIP_INSPECTION" />
+    <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/spring-messaging/7.0.1/spring-messaging-7.0.1-sources.jar!/org/springframework/messaging/simp/broker/DefaultSubscriptionRegistry.java" root0="SKIP_INSPECTION" />
+    <setting file="jar://$MAVEN_REPOSITORY$/org/springframework/spring-messaging/7.0.1/spring-messaging-7.0.1-sources.jar!/org/springframework/messaging/simp/broker/SimpleBrokerMessageHandler.java" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0020567341164026" />
+      <entry key="S2" value="1.905457255928661" />
+      <entry key="S5" value="5.155518965311395" />
+      <entry key="S10" value="8.785418616241497" />
+      <entry key="S30" value="13.442863901915652" />
+      <entry key="S60" value="15.089348909658305" />
+      <entry key="M2" value="16.024887528233332" />
+      <entry key="M5" value="16.78830190651113" />
+      <entry key="M10" value="17.367198880295117" />
+      <entry key="M15" value="18.075849017526618" />
+      <entry key="M30" value="20.815960925794293" />
+      <entry key="H1" value="25.31949838508623" />
+      <entry key="H2" value="30.515238242197338" />
+      <entry key="H4" value="35.014570062844165" />
+      <entry key="D1" value="40.597774417093305" />
+      <entry key="W1" value="41.79272157243871" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="3.624746020548682E-252" />
+      <entry key="S10" value="1.9038765770261156E-126" />
+      <entry key="S30" value="1.2394041051640002E-42" />
+      <entry key="S60" value="1.1132852757330442E-21" />
+      <entry key="M2" value="3.336592986465452E-11" />
+      <entry key="M5" value="6.446460011855339E-5" />
+      <entry key="M10" value="0.008028984999273164" />
+      <entry key="M15" value="0.040096558415619446" />
+      <entry key="M30" value="0.20024125053449762" />
+      <entry key="H1" value="0.44748324050683486" />
+      <entry key="H2" value="0.6689418812623671" />
+      <entry key="H4" value="0.8178886729025939" />
+      <entry key="D1" value="0.967050229353166" />
+      <entry key="W1" value="0.9952250306739929" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.08777780473362487" />
+      <entry key="MS500" value="0.6167548608616245" />
+      <entry key="S2" value="1.788015469877686" />
+      <entry key="S5" value="5.093688447844373" />
+      <entry key="S10" value="8.738041131183987" />
+      <entry key="S30" value="13.4167240811827" />
+      <entry key="S60" value="15.074100038494036" />
+      <entry key="M2" value="16.016549192562604" />
+      <entry key="M5" value="16.784541282531922" />
+      <entry key="M10" value="17.372896163377376" />
+      <entry key="M15" value="18.113855675404505" />
+      <entry key="M30" value="21.013990563986113" />
+      <entry key="H1" value="25.765000881259915" />
+      <entry key="H2" value="31.182798013963353" />
+      <entry key="H4" value="35.83163504009559" />
+      <entry key="D1" value="41.56466502983242" />
+      <entry key="W1" value="42.78792319426446" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5,
@@ -34,39 +136,76 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;Spring Boot.CodeClashApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;production-update-2&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.stickyLines&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Docker.Dockerfile.executor": "Run",
+    "Maven.CodeClash [clean,compile].executor": "Run",
+    "Maven.CodeClash [clean,package,-DskipTests].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "Spring Boot.CodeClashApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "docker-added",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/workSpace/Project/CodeClash/CodeClash/judge",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
+  <component name="ReactorSettings">
+    <option name="notificationShown" value="true" />
+  </component>
   <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.Sethu.CodeClash.DTO" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\workSpace\Project\CodeClash\CodeClash\judge" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\workSpace\Project\CodeClash\CodeClash\src\main\resources" />
+    </key>
     <key name="CopyClassDialog.RECENTS_KEY">
       <recent name="com.Sethu.CodeClash.models" />
       <recent name="com.Sethu.CodeClash.Services" />
     </key>
   </component>
-  <component name="RunManager">
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="mvn clean compile" />
+      <command value="mvn clean package -DskipTests" />
+    </option>
+  </component>
+  <component name="RunManager" selected="Spring Boot.CodeClashApplication">
     <configuration name="CodeClashApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="CodeClash" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.Sethu.CodeClash.CodeClashApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
+    </configuration>
+    <configuration name="Dockerfile" type="docker-deploy" factoryName="dockerfile">
+      <deployment type="dockerfile">
+        <settings>
+          <option name="sourceFilePath" value="Dockerfile" />
+        </settings>
+      </deployment>
+      <method v="2" />
     </configuration>
   </component>
   <component name="SharedIndexes">
@@ -93,11 +232,48 @@
       <workItem from="1784516227757" duration="59000" />
       <workItem from="1784741530923" duration="7508000" />
       <workItem from="1784783398271" duration="554000" />
-      <workItem from="1784784191751" duration="1467000" />
+      <workItem from="1784784191751" duration="3912000" />
+      <workItem from="1784829158245" duration="5673000" />
+      <workItem from="1785389781154" duration="95000" />
+      <workItem from="1785735496517" duration="259000" />
+      <workItem from="1785737352408" duration="1867000" />
+      <workItem from="1785747880274" duration="609000" />
+      <workItem from="1785810876960" duration="4094000" />
+      <workItem from="1785856542919" duration="4936000" />
+      <workItem from="1785897518535" duration="1866000" />
+      <workItem from="1785899696822" duration="7818000" />
+      <workItem from="1785908202221" duration="23613000" />
+      <workItem from="1785945526030" duration="8978000" />
+      <workItem from="1786334578690" duration="2292000" />
+      <workItem from="1787043825047" duration="43000" />
+      <workItem from="1796701413777" duration="297000" />
+      <workItem from="1797055384439" duration="8000" />
+      <workItem from="1798480613748" duration="11666000" />
+      <workItem from="1798535264194" duration="6842000" />
+      <workItem from="1798568731406" duration="16200000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-core" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.security:spring-security-core" />
+    <option featureType="dependencySupport" implementationName="java:org.testng:testng" />
+    <option featureType="dependencySupport" implementationName="java:io.projectreactor:reactor-core" />
+    <option featureType="dependencySupport" implementationName="executable:kubectl" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.data:spring-data-commons" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-webmvc" />
+    <option featureType="dependencySupport" implementationName="java:org.projectlombok:lombok" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-websocket" />
+    <option featureType="dependencySupport" implementationName="executable:docker" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.persistence:jakarta.persistence-api" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-messaging" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.boot:spring-boot" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>

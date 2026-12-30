@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useMatchSocket } from '../context/MatchSocketContext';
 import { getUserRank } from '../api/leaderboardApi';
 import './ProfilePage.css';
 
 export function ProfilePage() {
   const { user, logout } = useAuth();
+  const { startMatch } = useMatchSocket();
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -67,7 +69,10 @@ export function ProfilePage() {
           <>
             {/* Quick actions */}
             <div className="profile-actions">
-              <button className="btn btn-primary" onClick={() => navigate('/queue')}>
+              <button className="btn btn-primary" onClick={() => {
+                startMatch();
+                navigate('/queue');
+              }}>
                 Find Match
               </button>
               <button className="btn btn-ghost" onClick={() => navigate('/leaderboard')}>

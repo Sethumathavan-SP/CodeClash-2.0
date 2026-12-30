@@ -7,25 +7,28 @@ import './QueuePage.css';
 export function QueuePage() {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { connected, matchFound, findMatch, forfeit } = useMatchSocket();
+  const { connected, seeking, matchFound, forfeit } = useMatchSocket();
   const [dots, setDots] = useState('');
   const cancelledRef = useRef(false);
   const matchedRef = useRef(false);
+  const cleanupTimerRef = useRef(null);
 
   // Remember once we've been paired so unmount cleanup doesn't drop us from a live match.
   useEffect(() => {
     if (matchFound?.matchId) matchedRef.current = true;
   }, [matchFound]);
 
-  // Start seeking when we land here.
+  // Drop out of the waiting queue if we leave without being paired.
   useEffect(() => {
-    findMatch();
-    // If we leave the queue still seeking and never got paired (back button, link,
-    // tab switch), drop out of the waiting queue so we don't ghost-match the next player.
+    clearTimeout(cleanupTimerRef.current);
     return () => {
-      if (!cancelledRef.current && !matchedRef.current) forfeit();
+      // StrictMode replays effects on mount; defer cleanup so its replay does
+      // not cancel the match that was just started.
+      cleanupTimerRef.current = setTimeout(() => {
+        if (!cancelledRef.current && !matchedRef.current) forfeit();
+      }, 0);
     };
-  }, [findMatch]);
+  }, [forfeit]);
 
   // Navigate into the arena as soon as the backend pairs us.
   useEffect(() => {
@@ -46,7 +49,11 @@ export function QueuePage() {
     navigate('/home');
   }
 
-  const statusMsg = connected ? 'Searching for an opponent' : 'Connecting to matchmaking server';
+  const statusMsg = !seeking
+    ? 'Match not started'
+    : connected
+      ? 'Searching for an opponent'
+      : 'Connecting to matchmaking server';
 
   return (
     <div className="queue-root">
@@ -63,7 +70,9 @@ export function QueuePage() {
         <div className="queue-info">
           <h2 className="queue-title">{statusMsg}{dots}</h2>
           <p className="queue-sub">
-            Finding a worthy opponent for {user?.username || 'you'}…
+            {seeking
+              ? `Finding a worthy opponent for ${user?.username || 'you'}…`
+              : 'Start a match from the home page to join matchmaking.'}
           </p>
         </div>
 

@@ -1,0 +1,70 @@
+version: '3.8'
+
+# Production Docker Compose - Uses Render PostgreSQL
+# Usage: docker-compose -f docker-compose.yml -f docker-compose.prod.yml up
+#
+# Set these environment variables before running:
+# export SPRING_DATASOURCE_URL=jdbc:postgresql://dpg-d9h594cm0tmc73bs88cg-a:5432/codeclash_postgres
+# export SPRING_DATASOURCE_USERNAME=codeclash_postgres_user
+# export SPRING_DATASOURCE_PASSWORD=your_render_password
+# export MATCH_REDIS_HOST=your_render_redis_host
+# export USER_TO_SOCKET_REDIS_HOST=your_render_redis_host
+# export JWT_SECRET=your_strong_jwt_secret
+
+services:
+  # No local postgres - uses Render PostgreSQL via SPRING_DATASOURCE_URL
+
+  redis:
+    # Optional: Use local Redis for development, or comment out for Render Redis
+    image: redis:7-alpine
+    container_name: codeclash-redis-prod
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - codeclash-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: codeclash-app-prod
+    ports:
+      - "8080:8080"
+    environment:
+      # Database - MUST be set via environment variables
+      - SPRING_DATASOURCE_URL=${SPRING_DATASOURCE_URL}
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
+      # Redis (match)
+      - MATCH_REDIS_HOST=${MATCH_REDIS_HOST:redis}
+      - MATCH_REDIS_PORT=${MATCH_REDIS_PORT:6379}
+      - MATCH_REDIS_DATABASE=${MATCH_REDIS_DATABASE:0}
+      # Redis (userToSocket)
+      - USER_TO_SOCKET_REDIS_HOST=${USER_TO_SOCKET_REDIS_HOST:redis}
+      - USER_TO_SOCKET_REDIS_PORT=${USER_TO_SOCKET_REDIS_PORT:6379}
+      - USER_TO_SOCKET_REDIS_DATABASE=${USER_TO_SOCKET_REDIS_DATABASE:1}
+      # JWT
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_EXPIRATION=${JWT_EXPIRATION:86400000}
+      # Server - Render provides PORT
+      - PORT=${PORT:8080}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - codeclash-network
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+
+networks:
+  codeclash-network:
+    driver: bridge

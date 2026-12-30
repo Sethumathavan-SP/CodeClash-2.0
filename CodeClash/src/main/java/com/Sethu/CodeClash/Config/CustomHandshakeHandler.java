@@ -14,8 +14,9 @@ public class CustomHandshakeHandler extends DefaultHandshakeHandler {
     @Override
     protected Principal determineUser(ServerHttpRequest request, WebSocketHandler wsHandler,
                                       java.util.Map<String, Object> attributes) {
-        // Extract username from query parameters or request attributes
+
         String username = (String) attributes.get("username");
+
         if (username == null) {
             username = request.getPrincipal() != null ? request.getPrincipal().getName() : "anonymous";
         }

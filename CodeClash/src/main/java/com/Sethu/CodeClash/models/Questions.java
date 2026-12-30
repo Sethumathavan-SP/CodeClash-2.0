@@ -3,6 +3,7 @@ package com.Sethu.CodeClash.models;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
@@ -31,6 +32,7 @@ public class Questions {
     @Column(name = "created_at")
     private Long createdAt;
 
+    @Getter
     public enum Difficulty {
         EASY(15), MEDIUM(30), HARD(45);
 
@@ -40,41 +42,6 @@ public class Questions {
             this.timeLimitMinutes = timeLimitMinutes;
         }
 
-        public int getTimeLimitMinutes() {
-            return timeLimitMinutes;
-        }
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Difficulty getDifficulty() {
-        return difficulty;
-    }
-
-    public void setDifficulty(Difficulty difficulty) {
-        this.difficulty = difficulty;
     }
 
     public int getTimeLimitMinutes() {
@@ -83,14 +50,6 @@ public class Questions {
 
     public void setTimeLimitMinutes(int timeLimitMinutes) {
         this.timeLimitMinutes = timeLimitMinutes;
-    }
-
-    public Long getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(Long createdAt) {
-        this.createdAt = createdAt;
     }
 }
 

@@ -4,12 +4,13 @@ import SockJS from 'sockjs-client';
 import { useAuth } from './AuthContext';
 
 /**
- * One STOMP-over-SockJS connection for the whole authenticated session.
+ * One STOMP-over-SockJS connection for the active matchmaking session.
  *
  * It lives above the router so navigating /queue -> /arena does NOT close the
  * socket — the backend treats a socket close during an ACTIVE match as a
  * forfeit (WebSocketEventListener), so a per-page connection would forfeit the
- * moment you entered the arena.
+ * moment you entered the arena. The connection is started explicitly by the
+ * start-match action rather than on authentication.
  *
  * Backend contract (CodeClash2):
  *   handshake : SockJS  GET {BASE}/connect?token=<jwt>   (WebSocketInterceptor)
@@ -27,13 +28,14 @@ export function MatchSocketProvider({ children }) {
   const { user, token } = useAuth();
   const clientRef = useRef(null);
 
+  const [shouldConnect, setShouldConnect] = useState(false);
   const [connected, setConnected] = useState(false);
   const [seeking, setSeeking] = useState(false);
   const [matchFound, setMatchFound] = useState(null);   // MatchFoundResponse
   const [matchResult, setMatchResult] = useState(null); // MatchResultResponse
 
   useEffect(() => {
-    if (!token || !user?.username) return;
+    if (!shouldConnect || !token || !user?.username) return;
 
     const client = new Client({
       webSocketFactory: () =>
@@ -69,7 +71,7 @@ export function MatchSocketProvider({ children }) {
       setConnected(false);
       client.deactivate();
     };
-  }, [token, user?.username]);
+  }, [shouldConnect, token, user?.username]);
 
   // (Re)publish the pair request whenever we're seeking and (re)connected.
   useEffect(() => {
@@ -83,10 +85,11 @@ export function MatchSocketProvider({ children }) {
 
   useEffect(() => { if (matchFound) setSeeking(false); }, [matchFound]);
 
-  const findMatch = useCallback(() => {
+  const startMatch = useCallback(() => {
     setMatchResult(null);
     setMatchFound(null);
     setSeeking(true);
+    setShouldConnect(true);
   }, []);
 
   const clearMatch = useCallback(() => {
@@ -104,15 +107,12 @@ export function MatchSocketProvider({ children }) {
     setSeeking(false);
     setMatchFound(null);
     setMatchResult(null);
-    const c = clientRef.current;
-    if (c) {
-      Promise.resolve(c.deactivate()).then(() => c.activate());
-    }
+    setShouldConnect(false);
   }, []);
 
   return (
     <MatchSocketContext.Provider
-      value={{ connected, seeking, matchFound, matchResult, setMatchResult, findMatch, clearMatch, forfeit }}
+      value={{ connected, seeking, matchFound, matchResult, setMatchResult, startMatch, clearMatch, forfeit }}
     >
       {children}
     </MatchSocketContext.Provider>

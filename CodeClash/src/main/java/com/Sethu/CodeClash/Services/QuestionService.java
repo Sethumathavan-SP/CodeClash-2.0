@@ -41,21 +41,15 @@ public class QuestionService {
         return testCaseDAO.findByQuestionId(questionId);
     }
 
-    public void createQuestion(String title, String description, Questions.Difficulty difficulty) {
-        Questions question = new Questions();
-        question.setTitle(title);
-        question.setDescription(description);
-        question.setDifficulty(difficulty);
-        question.setCreatedAt(System.currentTimeMillis());
-        questionsDAO.save(question);
-    }
 
     public void createQuestionWithTestCases(String title, String description, Questions.Difficulty difficulty, List<TestCaseInput> testCases) {
         Questions question = new Questions();
         question.setTitle(title);
         question.setDescription(description);
         question.setDifficulty(difficulty);
+        question.setTimeLimitMinutes(difficulty.getTimeLimitMinutes());
         question.setCreatedAt(System.currentTimeMillis());
+
         questionsDAO.save(question);
 
         if (testCases != null) {
