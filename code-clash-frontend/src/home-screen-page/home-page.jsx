@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMatchSocket } from '../context/MatchSocketContext';
 import DiagonalHoverGrid from "../Components/DiagonalHoverGrid";
 import './home-page.css';
 
@@ -242,7 +243,11 @@ function InteractiveDuelPreview({ onStartArena }) {
 
 export function HomePage() {
   const navigate = useNavigate();
-  const handleStartArena = () => navigate('/queue');
+  const { startMatch } = useMatchSocket();
+  const handleStartArena = () => {
+    startMatch();
+    navigate('/queue');
+  };
 
   return (
     <>

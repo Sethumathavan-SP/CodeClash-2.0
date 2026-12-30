@@ -16,13 +16,13 @@ export const LANGUAGES = [
     label: 'Java',
     value: 'java',
     id: 'java',
-    starter: `import java.util.*;\nimport java.io.*;\n\npublic class Solution {\n    public static void main(String[] args) {\n        // Write your solution here\n    }\n}`,
+    starter: `import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        // Write your solution here\n    }\n}`,
   },
   {
     label: 'Python',
     value: 'python',
     id: 'python',
-    starter: `# Write your solution here\n\ndef solution():\n    pass\n\nif __name__ == "__main__":\n    solution()`,
+    starter: `# Write your solution here\n`,
   },
   {
     label: 'C++',
@@ -34,7 +34,7 @@ export const LANGUAGES = [
     label: 'JavaScript',
     value: 'javascript',
     id: 'javascript',
-    starter: `// Write your solution here\n\nfunction solution() {\n    \n}\n\nsolution();`,
+    starter: `// Write your solution here`,
   },
 ];
 
